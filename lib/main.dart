@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
 import 'screens.dart';
 
-void main() async {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final prefs = await SharedPreferences.getInstance();
   runApp(LoqmanAcademyApp(prefs: prefs));
@@ -11,6 +12,7 @@ void main() async {
 
 class LoqmanAcademyApp extends StatefulWidget {
   final SharedPreferences prefs;
+
   const LoqmanAcademyApp({super.key, required this.prefs});
 
   @override
@@ -18,16 +20,14 @@ class LoqmanAcademyApp extends StatefulWidget {
 }
 
 class _LoqmanAcademyAppState extends State<LoqmanAcademyApp> {
-  bool _isPashto = false;
-
-  void _toggleLanguage() => setState(() => _isPashto = !_isPashto);
+  bool isPashto = false;
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Loqman English Academy',
       debugShowCheckedModeBanner: false,
-      locale: _isPashto ? const Locale('ps', 'AF') : const Locale('en', 'US'),
+      locale: isPashto ? const Locale('ps', 'AF') : const Locale('en', 'US'),
       supportedLocales: const [Locale('en', 'US'), Locale('ps', 'AF')],
       localizationsDelegates: const [
         GlobalMaterialLocalizations.delegate,
@@ -35,16 +35,16 @@ class _LoqmanAcademyAppState extends State<LoqmanAcademyApp> {
         GlobalCupertinoLocalizations.delegate,
       ],
       theme: ThemeData(
+        useMaterial3: true,
         colorScheme: ColorScheme.fromSeed(
           seedColor: const Color(0xFF0D47A1),
           secondary: const Color(0xFF00897B),
         ),
-        useMaterial3: true,
       ),
       home: MainDashboard(
         prefs: widget.prefs,
-        isPashto: _isPashto,
-        onToggleLanguage: _toggleLanguage,
+        isPashto: isPashto,
+        onToggleLanguage: () => setState(() => isPashto = !isPashto),
       ),
     );
   }
